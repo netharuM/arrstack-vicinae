@@ -4,3 +4,5 @@ dist/
 .test-dist/
 .DS_Store
 *.log
+release-bundle/
+arrstack-vicinae-extension.zip
