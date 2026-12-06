@@ -1,0 +1,79 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "arrstack",
+  "title": "ARRStack",
+  "description": "Monitor and control your local ARR stack Docker Compose containers (Jellyfin, Seerr, Radarr, Sonarr, qBittorrent, Prowlarr, Bazarr, FlareSolverr)",
+  "categories": ["Developer Tools", "System"],
+  "license": "MIT",
+  "author": "netharuM",
+  "contributors": [],
+  "pastContributors": [],
+  "icon": "extension_icon.png",
+  "commands": [
+    {
+      "name": "arr-stack-status",
+      "title": "Arr Stack Status",
+      "description": "View status, healthchecks, logs, and controls for your ARR stack containers",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "composePath",
+      "type": "file",
+      "title": "Docker Compose File",
+      "description": "Path to your ARR stack docker-compose.yml",
+      "required": true
+    },
+    {
+      "name": "runtime",
+      "type": "dropdown",
+      "title": "Container Runtime",
+      "description": "Container CLI used to run compose commands",
+      "default": "docker",
+      "required": true,
+      "data": [
+        {
+          "title": "Docker",
+          "value": "docker"
+        },
+        {
+          "title": "Podman",
+          "value": "podman"
+        }
+      ]
+    },
+    {
+      "name": "host",
+      "type": "textfield",
+      "title": "Web UI Host",
+      "description": "Hostname used when opening service Web UIs",
+      "placeholder": "localhost",
+      "default": "localhost",
+      "required": false
+    },
+    {
+      "name": "showLogsInDetail",
+      "type": "checkbox",
+      "title": "Detail Logs",
+      "label": "Fetch recent container logs in the detail panel",
+      "description": "Loads the last 40 log lines for the selected container when details are shown",
+      "default": true,
+      "required": false
+    }
+  ],
+  "scripts": {
+    "build": "vici build",
+    "dev": "vici develop",
+    "format": "biome format --write src tests",
+    "lint": "vici lint",
+    "test": "esbuild tests/docker.test.ts --bundle --platform=node --format=cjs --outfile=.test-dist/docker.test.cjs && node --test .test-dist/docker.test.cjs"
+  },
+  "dependencies": {
+    "@vicinae/api": "^0.31.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.2",
+    "typescript": "^5.9.2"
+  }
+}
