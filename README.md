@@ -21,6 +21,7 @@ A [Vicinae](https://vicinae.com) extension to monitor and control your local **A
   - **Tail Live Logs in Terminal** (`docker logs -f --tail 100 <container>`).
   - **Detail Panel** with container metadata (state, health, image, published port, Web UI link) and the last 40 log lines.
   - **Filter Dropdown** for `All Services`, `Running`, and `Stopped`.
+- **About & Repository Links**: Dedicated **About ARRStack** view (and `Cmd + I` shortcut / About action section) with repository, releases, issue tracker, and documentation links.
 - **Docker & Podman Support**: Switch between `docker` (default) and `podman` in extension preferences.
 
 ## Built-in Service Metadata
@@ -107,6 +108,7 @@ The extension recognizes common ARR stack services out of the box and automatica
 | Shortcut | Action |
 | --- | --- |
 | `Cmd + D` | Toggle container detail panel |
+| `Cmd + I` | Open About ARRStack |
 | `Cmd + L` | Tail live logs in terminal |
 | `Cmd + Shift + R` | Restart selected container |
 | `Cmd + Shift + J` | Start Jellyfin only (`compose up -d jellyfin`) |

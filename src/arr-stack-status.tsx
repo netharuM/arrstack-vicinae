@@ -14,7 +14,9 @@ import {
 	Toast,
 } from "@vicinae/api";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AboutView } from "./about";
 import { getContainerLogs, getStackStatus, runComposeAction } from "./docker";
+import { EXTENSION_META } from "./extension-meta";
 import type {
 	ArrService,
 	ComposeAction,
@@ -390,6 +392,32 @@ export default function ArrStackStatus() {
 		</ActionPanel.Section>
 	);
 
+	const aboutSectionActions = (
+		<ActionPanel.Section title="About">
+			<Action.Push
+				title="About ARRStack"
+				icon={Icon.Info}
+				shortcut={{ modifiers: ["cmd"], key: "i" }}
+				target={<AboutView />}
+			/>
+			<Action.OpenInBrowser
+				title="Open GitHub Repository"
+				icon={Icon.Github}
+				url={EXTENSION_META.repositoryUrl}
+			/>
+			<Action.OpenInBrowser
+				title="View Releases"
+				icon={Icon.Tag}
+				url={EXTENSION_META.releasesUrl}
+			/>
+			<Action.OpenInBrowser
+				title="Report an Issue"
+				icon={Icon.Bug}
+				url={EXTENSION_META.issuesUrl}
+			/>
+		</ActionPanel.Section>
+	);
+
 	return (
 		<List
 			isLoading={isLoading}
@@ -437,6 +465,7 @@ export default function ArrStackStatus() {
 							onAction={() => void openExtensionPreferences()}
 						/>
 					</ActionPanel.Section>
+					{aboutSectionActions}
 				</ActionPanel>
 			}
 		>
@@ -452,6 +481,7 @@ export default function ArrStackStatus() {
 								icon={Icon.Cog}
 								onAction={() => void openExtensionPreferences()}
 							/>
+							{aboutSectionActions}
 						</ActionPanel>
 					}
 				/>
@@ -473,6 +503,7 @@ export default function ArrStackStatus() {
 								onAction={() => void refresh({ clearLogsCache: true })}
 							/>
 							{stackControlActions}
+							{aboutSectionActions}
 						</ActionPanel>
 					}
 				/>
@@ -490,6 +521,7 @@ export default function ArrStackStatus() {
 								shortcut={Keyboard.Shortcut.Common.Refresh}
 								onAction={() => void refresh({ clearLogsCache: true })}
 							/>
+							{aboutSectionActions}
 						</ActionPanel>
 					}
 				/>
@@ -715,6 +747,7 @@ export default function ArrStackStatus() {
 												onAction={() => void openExtensionPreferences()}
 											/>
 										</ActionPanel.Section>
+										{aboutSectionActions}
 									</ActionPanel>
 								}
 							/>
